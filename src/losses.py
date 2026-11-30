@@ -89,4 +89,8 @@ class SoftmaxWithLoss:
         copy_y_prob[np.arange(B), self.y_true] -= 1
         return copy_y_prob / B
         # TODO: 위 1~3 순서대로 구현하세요.
-        raise NotImplementedError("SoftmaxWithLoss.backward를 구현하세요.")
+        batch_size = self.y_prob.shape[0]
+        dx = self.y_prob.copy()
+        dx[np.arange(batch_size), self.y_true] -= 1
+        dx /= batch_size
+        return dx
