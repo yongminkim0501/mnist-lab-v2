@@ -52,4 +52,6 @@ class ReLU:
         """
         # TODO: forward에서 저장한 self.mask를 이용해 gradient가 흐를 위치만 남기세요.
 
-        
+        dx = dout.copy()
+        dx[self.mask] = 0
+        return dx
