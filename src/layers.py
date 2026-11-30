@@ -52,7 +52,7 @@ class Affine:
         self.x = x
         return self.x @ self.W + self.b
         # TODO 2: x @ W + b 를 계산해 반환하세요. b는 broadcasting으로 모든 행에 더해집니다.
-        raise NotImplementedError("Affine.forward를 구현하세요.")
+        return x @ self.W + self.b
 
     def backward(self, dout):
         """

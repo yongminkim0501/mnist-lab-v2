@@ -37,9 +37,11 @@ class ReLU:
         out = x.copy() # 복사
         out[self.mask] = 0 # 불리언 배열 인덱스 사용 시 True인 위치만 골라서 값을 넣음
         # TODO 1: x <= 0 인 위치를 self.mask에 저장하세요. (backward에서 사용합니다)
+        self.mask = x <= 0
         # TODO 2: x를 복사한 뒤 mask 위치를 0으로 만들어 반환하세요.
+        out = x.copy()
+        out[self.mask] = 0
         return out
-        raise NotImplementedError("ReLU.forward를 구현하세요.")
 
     def backward(self, dout):
         """
