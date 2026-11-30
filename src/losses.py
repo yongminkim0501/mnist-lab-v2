@@ -26,6 +26,12 @@ class SoftmaxWithLoss:
         self.y_prob = None
         self.y_true = None
 
+    def prevent_ovf_softmax(self, logits):
+        max_l = np.max(logits, axis = 1, keepdims = True)
+        exp_l = np.exp(logits - max_l)
+        sum_exp_l = np.sum(exp_l, axis = 1, keepdims = True)
+        return exp_l / sum_exp_l
+
     def forward(self, logits, y_true):
         """
         Args:
@@ -78,6 +84,10 @@ class SoftmaxWithLoss:
 
         검증: dx의 전체 합은 0에 가까워야 합니다. 왜 그런지 설명할 수 있어야 합니다.
         """
+        copy_y_prob = self.y_prob.copy()
+        B = self.y_prob.shape[0]
+        copy_y_prob[np.arange(B), self.y_true] -= 1
+        return copy_y_prob / B
         # TODO: 위 1~3 순서대로 구현하세요.
         batch_size = self.y_prob.shape[0]
         dx = self.y_prob.copy()
