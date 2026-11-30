@@ -26,6 +26,12 @@ class SoftmaxWithLoss:
         self.y_prob = None
         self.y_true = None
 
+    def prevent_ovf_softmax(self, logits):
+        max_l = np.max(logits, axis = 1, keepdims = True)
+        exp_l = np.exp(logits - max_l)
+        sum_exp_l = np.sum(exp_l, axis = 1, keepdims = True)
+        return exp_l / sum_exp_l
+
     def forward(self, logits, y_true):
         """
         Args:
